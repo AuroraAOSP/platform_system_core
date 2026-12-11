@@ -112,6 +112,10 @@ EnforcingStatus StatusFromProperty() {
 }
 
 bool IsEnforcing() {
+    // Skyward's marker exists only in its staged recovery ramdisk.
+    if (IsRecoveryMode() && access("/skyward/system-init", F_OK) == 0) {
+        return false;
+    }
     if (ALLOW_PERMISSIVE_SELINUX) {
         return StatusFromProperty() == SELINUX_ENFORCING;
     }
